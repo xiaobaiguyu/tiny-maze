@@ -14,12 +14,13 @@ while index < len(tokens):
     index += rows
     start = grid.index("S")
     goal = grid.index("E")
+    width = cols + 1
     distance = [-1] * len(grid)
     distance[start] = 0
     queue = deque([start])
     while queue:
         cell = queue.popleft()
-        neighbors = (cell - 1, cell + 1, cell - cols - 1, cell + cols + 1)
+        neighbors = (cell - 1, cell + 1, cell - width, cell + width)
         for neighbor in neighbors:
             if 0 <= neighbor < len(grid) and grid[neighbor] != "#" and distance[neighbor] < 0:
                 distance[neighbor] = distance[cell] + 1
