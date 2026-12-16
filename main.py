@@ -19,7 +19,8 @@ while index < len(tokens):
     queue = deque([start])
     while queue:
         cell = queue.popleft()
-        for neighbor in (cell - 1, cell + 1, cell - cols - 1, cell + cols + 1):
+        neighbors = (cell - 1, cell + 1, cell - cols - 1, cell + cols + 1)
+        for neighbor in neighbors:
             if 0 <= neighbor < len(grid) and grid[neighbor] != "#" and distance[neighbor] < 0:
                 distance[neighbor] = distance[cell] + 1
                 queue.append(neighbor)
