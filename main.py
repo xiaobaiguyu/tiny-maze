@@ -2,30 +2,21 @@ from collections import deque
 from os import scandir
 
 entry = next(scandir("/input"))
-with open(entry.path) as file:
-    tokens = file.read().split()
+text = open(entry.path).read()
 answers = []
-index = 1
-while index < len(tokens):
-    rows = int(tokens[index])
-    cols = int(tokens[index + 1])
-    index += 2
-    grid = "#".join(tokens[index:index + rows])
-    index += rows
-    start = grid.index("S")
-    goal = grid.index("E")
-    width = cols + 1
+for block in text.split(" ")[1:]:
+    cols = int(block.split("\n")[0])
+    grid = block.replace("\n", "#")
+    start = grid.find("S")
+    goal = grid.find("E")
     distance = [-1] * len(grid)
-    distance[start] = 0
-    queue = deque([start])
+    distance[goal] = 0
+    queue = deque([goal])
     while queue:
         cell = queue.popleft()
-        neighbors = (cell - 1, cell + 1, cell - width, cell + width)
-        for neighbor in neighbors:
+        for neighbor in (cell - 1, cell + 1, cell - cols - 1, cell + cols + 1):
             if 0 <= neighbor < len(grid) and grid[neighbor] != "#" and distance[neighbor] < 0:
                 distance[neighbor] = distance[cell] + 1
                 queue.append(neighbor)
-    answers.append(str(distance[goal]))
-
-with open("/output/" + entry.name[:-2] + "out", "w") as file:
-    file.write("\n".join(answers))
+    answers.append(str(distance[start]))
+open("/output/" + entry.name[:-2] + "out", "w").write("\n".join(answers))
