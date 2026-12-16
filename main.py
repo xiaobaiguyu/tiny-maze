@@ -1,12 +1,29 @@
-import glob
-f=glob.glob('/input/*')[0]
-s=open(f).read().split()
-o=open('/output/'+f[7:-2]+'out','w')
-i=1
-while s[i:]:
- R,C=map(int,s[i:i+2]);i+=R+2;g='#'.join(s[i-R:i])
- d=[c=='#'for c in g];p=g.index('S');d[p]=1;q=[p]
- for p in q:
-  for n in p-1,p+1,p-C-1,p+C+1:
-   if 0<=n<len(g)and not d[n]:d[n]=d[p]+1;q+=n,
- print(d[g.index('E')]-1,file=o)
+from collections import deque
+from os import scandir
+
+entry = next(scandir("/input"))
+with open(entry.path) as file:
+    tokens = file.read().split()
+answers = []
+index = 1
+while index < len(tokens):
+    rows = int(tokens[index])
+    cols = int(tokens[index + 1])
+    index += 2
+    grid = "#".join(tokens[index:index + rows])
+    index += rows
+    start = grid.index("S")
+    goal = grid.index("E")
+    distance = [-1] * len(grid)
+    distance[start] = 0
+    queue = deque([start])
+    while queue:
+        cell = queue.popleft()
+        for neighbor in (cell - 1, cell + 1, cell - cols - 1, cell + cols + 1):
+            if 0 <= neighbor < len(grid) and grid[neighbor] != "#" and distance[neighbor] < 0:
+                distance[neighbor] = distance[cell] + 1
+                queue.append(neighbor)
+    answers.append(str(distance[goal]))
+
+with open("/output/" + entry.name[:-2] + "out", "w") as file:
+    file.write("\n".join(answers))
