@@ -15,7 +15,7 @@ for block in text.split(" ")[1:]:
     while queue:
         cell = queue.popleft()
         for neighbor in (cell - 1, cell + 1, cell - cols - 1, cell + cols + 1):
-            if 0 <= neighbor < len(grid) and grid[neighbor] != "#" and distance[neighbor] < 0:
+            if neighbor in range(len(grid)) and grid[neighbor] != "#" and distance[neighbor] == -1:
                 distance[neighbor] = distance[cell] + 1
                 queue.append(neighbor)
     answers.append(str(distance[start]))
