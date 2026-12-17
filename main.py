@@ -10,5 +10,5 @@ for b in open(f).read().split(" ")[1:]:
         for n in (p - 1, p + 1, p - c, p + c):
             if not d[n]:
                 d[n] = d[p] + 1
-                q.append(n)
+                q += [n]
     print(d[b.index("S")] or -1, file=o)
