@@ -7,7 +7,7 @@ for b in open(f).read().split(" ")[1:]:
     d = [x not in ".SE" for x in b] + [1] * c
     q = [b.index("E")]
     for p in q:
-        for n in p - 1, p + 1, p - c, p + c:
+        for n in (p - 1, p + 1, p - c, p + c):
             if not d[n]:
                 d[n] = d[p] + 1
                 q += [n]
